@@ -1,0 +1,16 @@
+version: 2
+models:
+  - name: fct_arm_results
+    description: Headline results per arm, with absolute lift against the no-email control.
+    columns:
+      - name: arm
+        tests: [unique, not_null]
+  - name: fct_segment_uplift
+    description: Visit, conversion and revenue uplift of each email against control, within customer segments.
+    tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [dimension, segment_value, arm]
+    columns:
+      - name: customers
+        tests: [not_null]

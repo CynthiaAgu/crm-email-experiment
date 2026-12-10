@@ -1,0 +1,197 @@
+{
+  "srm": {
+    "counts": {
+      "womens_email": 21387,
+      "mens_email": 21307,
+      "control": 21306
+    },
+    "p_value": 0.9036929575604196
+  },
+  "balance_smd_max": 0.00761286832154239,
+  "headline": [
+    {
+      "arm": "mens_email",
+      "metric": "visited",
+      "treated": 0.18275684047496127,
+      "control": 0.10616727682343002,
+      "abs_lift": 0.07658956365153125,
+      "rel_lift": 0.721404616781399,
+      "ci_low": 0.06995350121810838,
+      "ci_high": 0.08322562608495411,
+      "p_value": 5.685165482802317e-112,
+      "p_holm": 3.41109928968139e-111
+    },
+    {
+      "arm": "mens_email",
+      "metric": "converted",
+      "treated": 0.01253109306800582,
+      "control": 0.005726086548390125,
+      "abs_lift": 0.006805006519615695,
+      "rel_lift": 1.188421876286328,
+      "ci_low": 0.005000171380452312,
+      "ci_high": 0.008609841658779076,
+      "p_value": 1.5232235005955427e-13,
+      "p_holm": 6.092894002382171e-13
+    },
+    {
+      "arm": "mens_email",
+      "metric": "revenue_per_customer",
+      "treated": 1.422616511005773,
+      "control": 0.6527893551112361,
+      "abs_lift": 0.7698271558945368,
+      "rel_lift": 1.1792887703620063,
+      "ci_low": 0.4842765994506048,
+      "ci_high": 1.0560539147148955,
+      "p_value": 1.163814968225482e-07,
+      "p_holm": 3.491444904676446e-07
+    },
+    {
+      "arm": "womens_email",
+      "metric": "visited",
+      "treated": 0.151400383410483,
+      "control": 0.10616727682343002,
+      "abs_lift": 0.045233106587052985,
+      "rel_lift": 0.42605507026691014,
+      "ci_low": 0.03889382581264261,
+      "ci_high": 0.05157238736146336,
+      "p_value": 3.1824031593349214e-44,
+      "p_holm": 1.5912015796674606e-43
+    },
+    {
+      "arm": "womens_email",
+      "metric": "converted",
+      "treated": 0.008837144059475383,
+      "control": 0.005726086548390125,
+      "abs_lift": 0.003111057511085258,
+      "rel_lift": 0.5433130436982172,
+      "ci_low": 0.0014986778214022343,
+      "ci_high": 0.004723437200768281,
+      "p_value": 0.00015710512910668448,
+      "p_holm": 0.00031421025821336897
+    },
+    {
+      "arm": "womens_email",
+      "metric": "revenue_per_customer",
+      "treated": 1.0772015710478329,
+      "control": 0.6527893551112361,
+      "abs_lift": 0.4244122159365967,
+      "rel_lift": 0.6501518638646862,
+      "ci_low": 0.16614887149045304,
+      "ci_high": 0.6776997835097937,
+      "p_value": 0.0011293971023632495,
+      "p_holm": 0.0011293971023632495
+    }
+  ],
+  "mens_vs_womens_revenue_p": 0.03046865118529923,
+  "power": {
+    "baseline_conversion": 0.005726086548390125,
+    "n_per_arm": 21306,
+    "mde_conversion": 0.007955976429271112,
+    "mde_abs_pp": 0.0022298898808809867,
+    "n_per_arm_for_20pct_lift": 74760.28005390303
+  },
+  "by_past_purchase": [
+    {
+      "arm": "mens_email",
+      "segment": "mens_only",
+      "n_treated": 9558,
+      "visit_lift": 0.06915516417042274,
+      "visit_p": 7.457575738216814e-45,
+      "revenue_lift": 0.682735312299813,
+      "revenue_ci_low": 0.24716406172448274,
+      "revenue_ci_high": 1.1183065628751432,
+      "revenue_p": 0.0021282218010223327
+    },
+    {
+      "arm": "mens_email",
+      "segment": "womens_only",
+      "n_treated": 9568,
+      "visit_lift": 0.0705795766326878,
+      "visit_p": 2.8454580675480867e-47,
+      "revenue_lift": 0.6157308065834535,
+      "revenue_ci_low": 0.2696714823874825,
+      "revenue_ci_high": 0.9617901307794244,
+      "revenue_p": 0.0004891358520919593
+    },
+    {
+      "arm": "mens_email",
+      "segment": "both",
+      "n_treated": 2181,
+      "visit_lift": 0.13444402981969797,
+      "visit_p": 1.3278605258361558e-24,
+      "revenue_lift": 1.824986420861755,
+      "revenue_ci_low": 0.4901365617234146,
+      "revenue_ci_high": 3.1598362800000954,
+      "revenue_p": 0.007402846568264803
+    },
+    {
+      "arm": "womens_email",
+      "segment": "mens_only",
+      "n_treated": 9622,
+      "visit_lift": 0.011078467244666393,
+      "visit_p": 0.012279129583740955,
+      "revenue_lift": 0.27835448170778665,
+      "revenue_ci_low": -0.12356921545452715,
+      "revenue_ci_high": 0.6802781788701004,
+      "revenue_p": 0.17466809037325362
+    },
+    {
+      "arm": "womens_email",
+      "segment": "womens_only",
+      "n_treated": 9647,
+      "visit_lift": 0.07398533502084667,
+      "visit_p": 2.229295155230222e-51,
+      "revenue_lift": 0.6316479517709466,
+      "revenue_ci_low": 0.2951273373598922,
+      "revenue_ci_high": 0.968168566182001,
+      "revenue_p": 0.0002349794331030802
+    },
+    {
+      "arm": "womens_email",
+      "segment": "both",
+      "n_treated": 2118,
+      "visit_lift": 0.07110340975950782,
+      "visit_p": 1.654784496538743e-08,
+      "revenue_lift": 0.16188124260971226,
+      "revenue_ci_low": -0.8133551647202163,
+      "revenue_ci_high": 1.1371176499396407,
+      "revenue_p": 0.7449367530442481
+    }
+  ],
+  "targeting": {
+    "holdout_incremental_revenue_per_customer": {
+      "revenue_based": {
+        "mean": 0.664489772320169,
+        "p10": 0.5057115002478169,
+        "p90": 0.8321855981833296
+      },
+      "visit_based": {
+        "mean": 0.7335017721758745,
+        "p10": 0.565150971017074,
+        "p90": 0.8943229339566843
+      },
+      "mens_to_all": {
+        "mean": 0.7563845679908147,
+        "p10": 0.5733881311327881,
+        "p90": 0.9236699204753938
+      },
+      "womens_to_all": {
+        "mean": 0.42375379666374724,
+        "p10": 0.26248630865422784,
+        "p90": 0.5881928231797876
+      }
+    },
+    "share_of_splits_beating_mens_to_all": {
+      "revenue_based": 0.24,
+      "visit_based": 0.31
+    },
+    "visit_policy_full_data": {
+      "both|existing": "mens_email",
+      "both|new": "mens_email",
+      "mens_only|existing": "mens_email",
+      "mens_only|new": "mens_email",
+      "womens_only|existing": "womens_email",
+      "womens_only|new": "mens_email"
+    }
+  }
+}

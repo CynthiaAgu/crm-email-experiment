@@ -1,0 +1,35 @@
+name: crm_email_experiment
+version: "1.0.0"
+config-version: 2
+profile: crm_email_experiment
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+seeds:
+  crm_email_experiment:
+    raw_hillstrom:
+      +column_types:
+        recency: integer
+        history_segment: varchar
+        history: double
+        mens: integer
+        womens: integer
+        zip_code: varchar
+        newbie: integer
+        channel: varchar
+        segment: varchar
+        visit: integer
+        conversion: integer
+        spend: double
+
+models:
+  crm_email_experiment:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+flags:
+  send_anonymous_usage_stats: false

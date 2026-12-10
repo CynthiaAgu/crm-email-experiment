@@ -1,0 +1,30 @@
+version: 2
+models:
+  - name: stg_hillstrom__customers
+    description: Cleaned customer-level records from the Hillstrom email experiment (64,000 customers, randomised into three arms).
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: arm
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['mens_email', 'womens_email', 'control']
+      - name: visited
+        tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: converted
+        tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: spend
+        tests: [not_null]
+      - name: past_purchase_category
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['both', 'mens_only', 'womens_only', 'neither']

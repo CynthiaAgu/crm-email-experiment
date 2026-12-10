@@ -1,0 +1,7 @@
+crm_email_experiment:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: crm_email_experiment.duckdb
+      threads: 1

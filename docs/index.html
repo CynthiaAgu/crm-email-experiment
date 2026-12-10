@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM Email Experiment Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#141a2e,#e7eaf3);--mute:light-dark(#5a6178,#a3aac0);--rule:light-dark(#dfe2ea,#262c42);--panel:light-dark(#f4f5f9,#161b2c);--head:#1b2a4a;--men:#e8963a;--women:#2a9d8f;--ctrl:light-dark(#9aa1b5,#6b7390);--neg:#d64550}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--head);color:#fff}
+.top h1{font-size:clamp(28px,4.2vw,46px);max-width:24ch}
+.lede{color:#d7def0;max-width:66ch;margin:14px 0 0;font-size:17px}
+.by{color:#9fb0d6;font-size:14px;margin:10px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:1px;background:rgba(255,255,255,.16);margin-top:28px;border:1px solid rgba(255,255,255,.16)}
+.kpi{background:var(--head);padding:14px 16px}
+.kpi b{display:block;font:700 clamp(24px,2.8vw,32px)/1.1 Sora,sans-serif;color:#fff}
+.kpi span{display:block;font-size:14px;color:#c3cde6}
+h2.sec{font-size:clamp(22px,2.5vw,30px);max-width:30ch;margin-bottom:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+p{max-width:68ch}.mute{color:var(--mute);font-size:14px}
+.fig{position:relative;width:100%}.fig svg{display:block;width:100%;height:auto}
+svg text{font:12.5px Inter,sans-serif;fill:var(--mute)}
+svg .lab{fill:var(--ink);font-weight:600}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:8px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.alt{background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px;margin-top:16px}
+.rec{border-top:3px solid var(--men);padding-top:10px}
+.rec h3{font-size:17px;margin-bottom:6px}
+.rec p{margin:0;font-size:15px}
+ul.checks{padding-left:18px}ul.checks li{margin:4px 0}
+a{color:inherit}
+footer{font-size:13.5px;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <h1>The men's email more than doubled purchases, and worked for women's buyers too. Splitting by segment did not beat sending it to everyone.</h1>
+  <p class="lede">A randomised email experiment with 64,000 retail customers: one third received a men's merchandise email, one third a women's merchandise email, and one third no email. Results cover the two weeks after sending.</p>
+  <p class="by">Analysis by Cynthia Agu · Data: Kevin Hillstrom, MineThatData E-Mail Analytics Challenge (2008), public experiment dataset · Amounts in US dollars</p>
+  <div class="kpis">
+    <div class="kpi"><b>+72%</b><span>site visits from the men's email (10.6% to 18.3%)</span></div>
+    <div class="kpi"><b>2.2×</b><span>purchase rate (0.57% to 1.25%)</span></div>
+    <div class="kpi"><b>+$770</b><span>incremental revenue per 1,000 emails (95% CI $480 to $1,060)</span></div>
+    <div class="kpi"><b>6 of 6</b><span>lifts significant after Holm correction (all p ≤ 0.002)</span></div>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2 class="sec">Both emails worked. The men's email worked harder on every measure.</h2>
+    <p>Against the no-email control, the men's email lifted visits by 7.7 points, purchases by 0.68 points and revenue by $0.77 per customer. The women's email lifted the same measures by 4.5 points, 0.31 points and $0.42. All six lifts are statistically significant after correcting for multiple tests.</p>
+    <p>Head to head, the men's email earned more revenue per customer than the women's (p = <span id="mvw"></span>). If only one email could be sent, it should be the men's email.</p>
+    <p class="mute">Bars show the lift against control. Lines show 95% confidence intervals: two-proportion intervals for visits and purchases, a 5,000-sample bootstrap for revenue, because revenue is zero for 99% of customers.</p>
+  </div>
+  <div>
+    <div class="legend"><span><i style="background:var(--men)"></i>Men's email</span><span><i style="background:var(--women)"></i>Women's email</span></div>
+    <div class="fig" id="lift"></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+  <div>
+    <h2 class="sec">The women's email barely moved men's buyers. The men's email lifted everyone.</h2>
+    <p>Splitting customers by what they bought in the past year shows why the men's email won. It lifted revenue among men's-only buyers (+$0.68), women's-only buyers (+$0.62) and customers who bought both (+$1.82).</p>
+    <p>The women's email only clearly worked for women's-only buyers (+$0.63). For men's-only buyers its revenue lift was small and not significant (+$0.28, p = 0.17), so almost half the audience got little from it.</p>
+    <p class="mute">Revenue lift per customer against control within each group, with 95% confidence intervals. Customers who bought both are a smaller group (about 6,400), so their interval is wide.</p>
+  </div>
+  <div>
+    <div class="legend"><span><i style="background:var(--men)"></i>Men's email</span><span><i style="background:var(--women)"></i>Women's email</span></div>
+    <div class="fig" id="seg"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2 class="sec">Choosing an email per segment looked better on paper, then lost on unseen customers.</h2>
+    <p>I tested a targeting policy: for each of six customer groups (past purchase category by new or existing customer), send whichever email showed the bigger lift, or nothing. The policy was chosen on a random half of customers and scored on the other half, repeated over 200 random splits.</p>
+    <p>Sending the men's email to everyone earned the most on unseen customers. A policy picked on revenue beat it in only <span id="b1"></span> of splits, and one picked on visits in <span id="b2"></span>. Revenue is so sparse that segment-level estimates mostly pick up noise, so the extra complexity did not pay.</p>
+    <p class="mute">Bars show average incremental revenue per customer on the held-out half; lines show the 10th to 90th percentile across splits.</p>
+  </div>
+  <div><div class="fig" id="tgt"></div></div>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+  <div>
+    <h2 class="sec">An uplift model found the 10% who respond most. Everyone else still responds.</h2>
+    <p>To see who the men's email persuades most, I trained an uplift model: two gradient-boosted models predict each customer's chance of visiting with and without the email, and the difference is their predicted uplift. It was trained on half of customers and tested on the other half, over 20 random splits.</p>
+    <p>The model reliably finds a top 10% whose visits rise by about <span id="u1"></span> points when emailed, against about <span id="u2"></span> for everyone else, and whose revenue lift is more than double. Two-thirds of them bought both men's and women's items, and they spent more and bought more recently than other customers.</p>
+    <p>Below that top group, uplift is flat: every other decile still responds by about 7 points. So the model is useful for <b>prioritising</b> the most responsive customers, for example for a follow-up or richer offer, but not for <b>excluding</b> anyone.</p>
+    <p class="mute">Visit uplift on held-out customers by predicted uplift decile, averaged over 20 splits. Decile 1 is the model's highest predicted uplift.</p>
+  </div>
+  <div><div class="fig" id="dec"></div></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2 class="sec">The test could detect large effects only. Smaller ones need three to four times the sample.</h2>
+    <p>With about 21,300 customers per arm and a 0.57% baseline purchase rate, this design had 80% power to detect a purchase rate of <span id="mde"></span> or more: roughly a 39% relative lift. The real lifts here were much bigger, which is why they came through clearly.</p>
+    <p>Detecting a 20% relative lift in purchases, a more typical result for a CRM change, would need about <span id="n20"></span> customers per arm at 80% power and 5% significance.</p>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th>Design check</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Sample ratio mismatch (chi-square on arm sizes)</td><td class="n" id="srm"></td></tr>
+        <tr><td>Covariate balance (largest standardised difference, recency and past spend)</td><td class="n" id="smd"></td></tr>
+        <tr><td>Minimum detectable purchase rate at 80% power</td><td class="n" id="mde2"></td></tr>
+        <tr><td>Customers per arm needed for a 20% relative lift</td><td class="n" id="n202"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2 class="sec">What I would recommend</h2>
+  <div class="recs">
+    <div class="rec"><h3>Send the men's email to everyone</h3><p>It earned about $770 per 1,000 emails, beat the women's email head to head, and no segment rule beat it on unseen customers.</p></div>
+    <div class="rec"><h3>Stop sending the women's email to men's buyers</h3><p>Its revenue lift there was small and not significant. If the women's email has to run, limit it to women's buyers.</p></div>
+    <div class="rec"><h3>Prioritise the top 10% for follow-ups</h3><p>The uplift model's top decile responds about 50% more strongly. It is the right group for a second email or a richer offer, while everyone still gets the first.</p></div>
+    <div class="rec"><h3>Use visits as the early read in future tests</h3><p>Visits happen about 18 times more often than purchases, so they give a reliable signal with far smaller samples. Confirm revenue on the winning variant.</p></div>
+    <div class="rec"><h3>Keep a permanent holdout</h3><p>A small no-email group on every campaign measures true incremental impact over time, not just response from people who would have bought anyway.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2 class="sec">How it was built</h2>
+    <ul class="checks">
+      <li><b>dbt and DuckDB:</b> a staging model cleans the raw file; two mart models give results by arm and uplift by segment.</li>
+      <li><b>19 dbt tests</b> check unique IDs, valid values, that purchases only follow visits, that arm sizes have no sample ratio mismatch, and that the marts reconcile to customer-level totals.</li>
+      <li><b>Python (SciPy, statsmodels):</b> two-proportion z-tests, Welch t-tests, bootstrap intervals, Holm correction, power analysis and the split-half targeting test.</li>
+      <li><b>Uplift model (scikit-learn):</b> a two-model approach with gradient boosting, evaluated on held-out customers by uplift decile and Qini curve.</li>
+    </ul>
+  </div>
+  <div>
+    <h2 class="sec">Limits</h2>
+    <ul class="checks">
+      <li>The data is a 2008 US retailer's public experiment, not a live business. The methods carry over; the numbers do not.</li>
+      <li>Only two weeks of outcomes are recorded, so long-term effects such as unsubscribes or later purchases are not measured.</li>
+      <li>Email costs are not in the data, so results are incremental revenue, not profit.</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Code, models and tests: <a href="https://github.com/CynthiaAgu/crm-email-experiment">github.com/CynthiaAgu/crm-email-experiment</a> · Data: Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge, March 2008.</p>
+</div></footer>
+
+<script>
+const D={"headline": [{"arm": "mens_email", "metric": "visited", "treated": 0.18275684047496127, "control": 0.10616727682343002, "abs_lift": 0.07658956365153125, "rel_lift": 0.721404616781399, "ci_low": 0.06995350121810838, "ci_high": 0.08322562608495411, "p_value": 5.685165482802317e-112, "p_holm": 3.41109928968139e-111}, {"arm": "mens_email", "metric": "converted", "treated": 0.01253109306800582, "control": 0.005726086548390125, "abs_lift": 0.006805006519615695, "rel_lift": 1.188421876286328, "ci_low": 0.005000171380452312, "ci_high": 0.008609841658779076, "p_value": 1.5232235005955427e-13, "p_holm": 6.092894002382171e-13}, {"arm": "mens_email", "metric": "revenue_per_customer", "treated": 1.422616511005773, "control": 0.6527893551112361, "abs_lift": 0.7698271558945368, "rel_lift": 1.1792887703620063, "ci_low": 0.4842765994506048, "ci_high": 1.0560539147148955, "p_value": 1.163814968225482e-07, "p_holm": 3.491444904676446e-07}, {"arm": "womens_email", "metric": "visited", "treated": 0.151400383410483, "control": 0.10616727682343002, "abs_lift": 0.045233106587052985, "rel_lift": 0.42605507026691014, "ci_low": 0.03889382581264261, "ci_high": 0.05157238736146336, "p_value": 3.1824031593349214e-44, "p_holm": 1.5912015796674606e-43}, {"arm": "womens_email", "metric": "converted", "treated": 0.008837144059475383, "control": 0.005726086548390125, "abs_lift": 0.003111057511085258, "rel_lift": 0.5433130436982172, "ci_low": 0.0014986778214022343, "ci_high": 0.004723437200768281, "p_value": 0.00015710512910668448, "p_holm": 0.00031421025821336897}, {"arm": "womens_email", "metric": "revenue_per_customer", "treated": 1.0772015710478329, "control": 0.6527893551112361, "abs_lift": 0.4244122159365967, "rel_lift": 0.6501518638646862, "ci_low": 0.16614887149045304, "ci_high": 0.6776997835097937, "p_value": 0.0011293971023632495, "p_holm": 0.0011293971023632495}], "segments": [{"arm": "mens_email", "segment": "mens_only", "n_treated": 9558, "visit_lift": 0.06915516417042274, "visit_p": 7.457575738216814e-45, "revenue_lift": 0.682735312299813, "revenue_ci_low": 0.24716406172448274, "revenue_ci_high": 1.1183065628751432, "revenue_p": 0.0021282218010223327}, {"arm": "mens_email", "segment": "womens_only", "n_treated": 9568, "visit_lift": 0.0705795766326878, "visit_p": 2.8454580675480867e-47, "revenue_lift": 0.6157308065834535, "revenue_ci_low": 0.2696714823874825, "revenue_ci_high": 0.9617901307794244, "revenue_p": 0.0004891358520919593}, {"arm": "mens_email", "segment": "both", "n_treated": 2181, "visit_lift": 0.13444402981969797, "visit_p": 1.3278605258361558e-24, "revenue_lift": 1.824986420861755, "revenue_ci_low": 0.4901365617234146, "revenue_ci_high": 3.1598362800000954, "revenue_p": 0.007402846568264803}, {"arm": "womens_email", "segment": "mens_only", "n_treated": 9622, "visit_lift": 0.011078467244666393, "visit_p": 0.012279129583740955, "revenue_lift": 0.27835448170778665, "revenue_ci_low": -0.12356921545452715, "revenue_ci_high": 0.6802781788701004, "revenue_p": 0.17466809037325362}, {"arm": "womens_email", "segment": "womens_only", "n_treated": 9647, "visit_lift": 0.07398533502084667, "visit_p": 2.229295155230222e-51, "revenue_lift": 0.6316479517709466, "revenue_ci_low": 0.2951273373598922, "revenue_ci_high": 0.968168566182001, "revenue_p": 0.0002349794331030802}, {"arm": "womens_email", "segment": "both", "n_treated": 2118, "visit_lift": 0.07110340975950782, "visit_p": 1.654784496538743e-08, "revenue_lift": 0.16188124260971226, "revenue_ci_low": -0.8133551647202163, "revenue_ci_high": 1.1371176499396407, "revenue_p": 0.7449367530442481}], "targeting": {"revenue_based": {"mean": 0.664489772320169, "p10": 0.5057115002478169, "p90": 0.8321855981833296}, "visit_based": {"mean": 0.7335017721758745, "p10": 0.565150971017074, "p90": 0.8943229339566843}, "mens_to_all": {"mean": 0.7563845679908147, "p10": 0.5733881311327881, "p90": 0.9236699204753938}, "womens_to_all": {"mean": 0.42375379666374724, "p10": 0.26248630865422784, "p90": 0.5881928231797876}}, "beats": {"revenue_based": 0.24, "visit_based": 0.31}, "power": {"baseline_conversion": 0.005726086548390125, "n_per_arm": 21306, "mde_conversion": 0.007955976429271112, "mde_abs_pp": 0.0022298898808809867, "n_per_arm_for_20pct_lift": 74760.28005390303}, "srm_p": 0.9036929575604196, "smd": 0.00761286832154239, "mvw_p": 0.03046865118529923, "uplift": {"qini_coefficient_mean": 0.0102561679717697, "qini_coefficient_p10": -0.010556196961718684, "qini_coefficient_p90": 0.027856581310418432, "share_of_incremental_visits_top30_mean": 0.3297929505905562, "share_of_incremental_visits_top30_p10": 0.3064649551684219, "share_of_incremental_visits_top30_p90": 0.35295146634632885, "deciles": [{"decile": 1, "visit_uplift": 0.11166733764971075, "revenue_uplift": 1.6233964847283588}, {"decile": 2, "visit_uplift": 0.07289389304627314, "revenue_uplift": 0.8409113067851921}, {"decile": 3, "visit_uplift": 0.06693397192787186, "revenue_uplift": 0.4107634273021702}, {"decile": 4, "visit_uplift": 0.0675269195484067, "revenue_uplift": 0.759010119207461}, {"decile": 5, "visit_uplift": 0.06664905331482833, "revenue_uplift": 0.468408101197495}, {"decile": 6, "visit_uplift": 0.06918040818611874, "revenue_uplift": 0.7241726066828053}, {"decile": 7, "visit_uplift": 0.07394222694919164, "revenue_uplift": 0.6249431500285388}, {"decile": 8, "visit_uplift": 0.07260611583652901, "revenue_uplift": 0.7835369050181408}, {"decile": 9, "visit_uplift": 0.0807874657479248, "revenue_uplift": 0.8518820120916344}, {"decile": 10, "visit_uplift": 0.08294143453420053, "revenue_uplift": 0.6106771146468226}], "top_decile_visit_uplift_p10": 0.09805333821961723, "top_decile_visit_uplift_p90": 0.12918746104099182, "rest_visit_uplift_mean": 0.07260683212126053, "top_decile_profile": {"both_share_top": 0.6536777872156702, "both_share_rest": 0.039670952541107085, "new_share_top": 0.5217078813487643, "new_share_rest": 0.4992708955067341, "median_spend_top": 345.74524999999994, "median_spend_rest": 141.167, "median_recency_top": 3.25, "median_recency_rest": 5.95}}};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmtP=p=>p<0.001?"< 0.001":p.toFixed(3);
+const pct=x=>(x*100).toFixed(2)+"%";
+const set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
+set("mvw",D.mvw_p.toFixed(2));
+set("b1",Math.round(D.beats.revenue_based*100)+"%");
+set("b2",Math.round(D.beats.visit_based*100)+"%");
+set("mde",pct(D.power.mde_conversion));set("mde2",pct(D.power.mde_conversion));
+const n20=Math.round(D.power.n_per_arm_for_20pct_lift/100)*100;
+set("n20",n20.toLocaleString("en-GB"));set("n202",n20.toLocaleString("en-GB"));
+set("srm","p = "+D.srm_p.toFixed(2)+" (no mismatch)");
+set("smd",D.smd.toFixed(3)+" (well balanced)");
+set("u1",(D.uplift.deciles[0].visit_uplift*100).toFixed(0));
+set("u2",(D.uplift.rest_visit_uplift_mean*100).toFixed(0));
+const NS="http://www.w3.org/2000/svg";
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,s,a={}){const e=el("text",Object.assign({x,y},a),p);e.textContent=s;return e}
+// Horizontal bar groups with CI whiskers
+function hbars(id,groups,fmt,opts={}){
+  const box=document.getElementById(id);box.innerHTML="";
+  const W=560,rowH=opts.rowH||26,gap=opts.gap||18,labW=opts.labW||150;
+  const n=groups.reduce((s,g)=>s+g.bars.length,0);
+  const H=n*rowH+groups.length*gap+30;
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":opts.aria||""},box);
+  const vals=groups.flatMap(g=>g.bars.flatMap(b=>[b.v,b.lo??b.v,b.hi??b.v,0]));
+  const mn=Math.min(...vals),mx=Math.max(...vals);
+  const x0=labW,x1=W-70,sx=v=>x0+(v-mn)/(mx-mn)*(x1-x0);
+  el("line",{x1:sx(0),x2:sx(0),y1:4,y2:H-22,stroke:css("--rule")},svg);
+  let y=8;
+  for(const g of groups){
+    txt(svg,0,y+rowH*g.bars.length/2+4,g.label,{class:"lab"});
+    for(const b of g.bars){
+      const a=Math.min(sx(0),sx(b.v)),w=Math.abs(sx(b.v)-sx(0));
+      el("rect",{x:a,y:y+4,width:Math.max(w,1),height:rowH-10,fill:b.c,rx:2},svg);
+      if(b.lo!=null){el("line",{x1:sx(b.lo),x2:sx(b.hi),y1:y+rowH/2-1,y2:y+rowH/2-1,stroke:css("--ink"),"stroke-width":1.5},svg);
+        for(const v of[b.lo,b.hi])el("line",{x1:sx(v),x2:sx(v),y1:y+rowH/2-5,y2:y+rowH/2+3,stroke:css("--ink"),"stroke-width":1.5},svg)}
+      txt(svg,Math.max(sx(b.v),sx(b.hi??b.v))+6,y+rowH/2+3,fmt(b.v),{fill:css("--ink")});
+      y+=rowH;
+    }
+    y+=gap;
+  }
+  return svg;
+}
+function draw(){
+  const men=css("--men"),wom=css("--women");
+  const h=a=>m=>D.headline.find(r=>r.arm===a&&r.metric===m);
+  const M=h("mens_email"),Wm=h("womens_email");
+  // three small panels stacked (different scales)
+  const lift=document.getElementById("lift");lift.innerHTML="";
+  const panels=[["visited","Site visits (points)",v=>"+"+(v*100).toFixed(1)],["converted","Purchases (points)",v=>"+"+(v*100).toFixed(2)],["revenue_per_customer","Revenue per customer",v=>"+$"+v.toFixed(2)]];
+  for(const [m,label,f] of panels){
+    const d=document.createElement("div");d.id="lift_"+m;lift.appendChild(d);
+    const sc=m==="revenue_per_customer"?1:1;
+    hbars(d.id,[{label,bars:[{v:M(m).abs_lift,lo:M(m).ci_low,hi:M(m).ci_high,c:men},{v:Wm(m).abs_lift,lo:Wm(m).ci_low,hi:Wm(m).ci_high,c:wom}]}],f,{aria:label+" lift by email",labW:170});
+  }
+  const name={mens_only:"Bought men's only",womens_only:"Bought women's only",both:"Bought both"};
+  const segs=["mens_only","womens_only","both"].map(s=>({label:name[s],bars:["mens_email","womens_email"].map(a=>{const r=D.segments.find(x=>x.arm===a&&x.segment===s);return{v:r.revenue_lift,lo:r.revenue_ci_low,hi:r.revenue_ci_high,c:a==="mens_email"?men:wom}})}));
+  hbars("seg",segs,v=>(v<0?"−$":"+$")+Math.abs(v).toFixed(2),{aria:"Revenue lift by past purchase category",labW:150});
+  const T=D.targeting,tl={mens_to_all:["Men's email to everyone",men],visit_based:["Per-segment, picked on visits",css("--ctrl")],revenue_based:["Per-segment, picked on revenue",css("--ctrl")],womens_to_all:["Women's email to everyone",wom]};
+  hbars("dec",D.uplift.deciles.map(d=>({label:"Decile "+d.decile,bars:[{v:d.visit_uplift,c:d.decile===1?men:css("--ctrl")}]})),v=>"+"+(v*100).toFixed(1)+" pts",{aria:"Visit uplift by predicted uplift decile",labW:90,gap:2,rowH:24});
+  hbars("tgt",Object.keys(tl).map(k=>({label:tl[k][0],bars:[{v:T[k].mean,lo:T[k].p10,hi:T[k].p90,c:tl[k][1]}]})),v=>"$"+v.toFixed(2),{aria:"Held-out incremental revenue per customer by policy",labW:200,gap:10});
+}
+draw();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+</script>
+</body>
+</html>
